@@ -1,0 +1,365 @@
+/* 科技感主题样式 - Tech Theme */
+
+:root {
+  /* 主色调 - 深蓝科技风 */
+  --tech-bg-primary: #0a1628;
+  --tech-bg-secondary: #0d1f35;
+  --tech-bg-card: rgba(13, 31, 53, 0.8);
+  --tech-bg-card-hover: rgba(20, 45, 75, 0.9);
+  
+  /* 强调色 */
+  --tech-cyan: #00d4ff;
+  --tech-cyan-light: #66e5ff;
+  --tech-cyan-dark: #0099cc;
+  --tech-blue: #0077ff;
+  --tech-blue-light: #4d9fff;
+  
+  /* 辅助色 */
+  --tech-green: #00ff88;
+  --tech-yellow: #ffcc00;
+  --tech-orange: #ff6600;
+  --tech-red: #ff3366;
+  --tech-purple: #9966ff;
+  
+  /* 文字颜色 */
+  --tech-text-primary: #ffffff;
+  --tech-text-secondary: rgba(255, 255, 255, 0.8);
+  --tech-text-muted: rgba(255, 255, 255, 0.5);
+  
+  /* 边框和阴影 */
+  --tech-border: 1px solid rgba(0, 212, 255, 0.3);
+  --tech-border-glow: 0 0 10px rgba(0, 212, 255, 0.5);
+  --tech-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 全局背景 */
+body {
+  background: var(--tech-bg-primary);
+  color: var(--tech-text-primary);
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+/* 科技卡片样式 */
+.tech-card {
+  background: var(--tech-bg-card);
+  border: var(--tech-border);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--tech-shadow);
+}
+
+.tech-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tech-cyan), transparent);
+}
+
+.tech-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* 角标装饰 */
+.tech-card .corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--tech-cyan);
+}
+
+.tech-card .corner.top-left {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.tech-card .corner.top-right {
+  top: -1px;
+  right: -1px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.tech-card .corner.bottom-left {
+  bottom: -1px;
+  left: -1px;
+  border-right: none;
+  border-top: none;
+}
+
+.tech-card .corner.bottom-right {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+/* 标题样式 */
+.tech-title {
+  color: var(--tech-cyan);
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 15px;
+}
+
+.tech-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(180deg, var(--tech-cyan), var(--tech-blue));
+  border-radius: 2px;
+}
+
+/* 数字显示 */
+.tech-number {
+  font-family: 'DIN Alternate', 'Arial Black', sans-serif;
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--tech-cyan);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.tech-number.small {
+  font-size: 24px;
+}
+
+.tech-number.large {
+  font-size: 48px;
+}
+
+/* 按钮样式 */
+.tech-btn {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 119, 255, 0.2));
+  border: 1px solid var(--tech-cyan);
+  color: var(--tech-cyan);
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 119, 255, 0.4));
+  box-shadow: var(--tech-border-glow);
+}
+
+.tech-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.tech-btn:hover::before {
+  left: 100%;
+}
+
+/* 菜单样式 */
+.tech-menu {
+  background: var(--tech-bg-secondary);
+  border-right: var(--tech-border);
+}
+
+.tech-menu-item {
+  color: var(--tech-text-secondary);
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.tech-menu-item:hover,
+.tech-menu-item.active {
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), transparent);
+  color: var(--tech-cyan);
+  border-left-color: var(--tech-cyan);
+}
+
+/* 表格样式 */
+.tech-table {
+  background: transparent;
+}
+
+.tech-table th {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--tech-cyan);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.tech-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--tech-text-secondary);
+}
+
+.tech-table tr:hover td {
+  background: rgba(0, 212, 255, 0.05);
+}
+
+/* 输入框样式 */
+.tech-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: var(--tech-text-primary);
+  border-radius: 4px;
+}
+
+.tech-input:focus {
+  border-color: var(--tech-cyan);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  outline: none;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* 动画效果 */
+@keyframes tech-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+  }
+}
+
+@keyframes tech-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes tech-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.tech-glow {
+  animation: tech-glow 2s ease-in-out infinite;
+}
+
+.tech-pulse {
+  animation: tech-pulse 2s ease-in-out infinite;
+}
+
+/* 扫描线效果 */
+.tech-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tech-cyan), transparent);
+  animation: tech-scan 3s linear infinite;
+  pointer-events: none;
+}
+
+/* 网格背景 */
+.tech-grid-bg {
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* 状态指示器 */
+.tech-status {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.tech-status.success {
+  background: var(--tech-green);
+  box-shadow: 0 0 10px var(--tech-green);
+}
+
+.tech-status.warning {
+  background: var(--tech-yellow);
+  box-shadow: 0 0 10px var(--tech-yellow);
+}
+
+.tech-status.danger {
+  background: var(--tech-red);
+  box-shadow: 0 0 10px var(--tech-red);
+}
+
+/* 标签样式 */
+.tech-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  border: 1px solid;
+}
+
+.tech-tag.cyan {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--tech-cyan);
+  color: var(--tech-cyan);
+}
+
+.tech-tag.green {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: var(--tech-green);
+  color: var(--tech-green);
+}
+
+.tech-tag.yellow {
+  background: rgba(255, 204, 0, 0.1);
+  border-color: var(--tech-yellow);
+  color: var(--tech-yellow);
+}
+
+.tech-tag.red {
+  background: rgba(255, 51, 102, 0.1);
+  border-color: var(--tech-red);
+  color: var(--tech-red);
+}
