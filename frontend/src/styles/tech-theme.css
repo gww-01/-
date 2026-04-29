@@ -146,22 +146,28 @@ body {
   font-size: 48px;
 }
 
-/* 按钮样式 */
+/* 按钮样式 - 更大更明显 */
 .tech-btn {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 119, 255, 0.2));
-  border: 1px solid var(--tech-cyan);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 119, 255, 0.15));
+  border: 1.5px solid rgba(0, 212, 255, 0.6);
   color: var(--tech-cyan);
-  padding: 8px 20px;
-  border-radius: 4px;
+  padding: 10px 24px;
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .tech-btn:hover {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 119, 255, 0.4));
-  box-shadow: var(--tech-border-glow);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(0, 119, 255, 0.3));
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  transform: translateY(-1px);
 }
 
 .tech-btn::before {

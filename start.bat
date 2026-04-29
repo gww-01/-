@@ -6,8 +6,6 @@ echo Starting Backend Server...
 cd /d "%~dp0backend"
 start "Backend Server" python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
-timeout /t 3 /nobreak >nul
-
 echo Starting Frontend Server...
 cd /d "%~dp0frontend"
 start "Frontend Server" npm run dev

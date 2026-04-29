@@ -13,13 +13,20 @@
       
       <el-form :model="queryForm" inline class="tech-form">
         <el-form-item label="区域">
-          <el-cascader
+          <el-select
             v-model="queryForm.region"
-            :options="regionOptions"
-            placeholder="选择区域"
+            placeholder="选择省份"
             clearable
             class="tech-input"
-          />
+            style="width: 180px;"
+          >
+            <el-option
+              v-for="province in allProvinces"
+              :key="province"
+              :label="province"
+              :value="province"
+            />
+          </el-select>
         </el-form-item>
         
         <el-form-item label="年份">
@@ -94,7 +101,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(item, index) in institutionData" :key="index">
+                <tr v-for="(item, index) in filteredInstitutionData" :key="index">
                   <td>{{ item.name }}</td>
                   <td>{{ item.region_name }}</td>
                   <td>
@@ -139,7 +146,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(item, index) in statsData" :key="index">
+                <tr v-for="(item, index) in filteredStatsData" :key="index">
                   <td>{{ item.region_name }}</td>
                   <td>{{ item.year }}</td>
                   <td class="number-cell">{{ item.hospital_count?.toLocaleString() }}</td>
@@ -167,7 +174,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(item, index) in populationData" :key="index">
+                <tr v-for="(item, index) in filteredPopulationData" :key="index">
                   <td>{{ item.region_name }}</td>
                   <td>{{ item.year }}</td>
                   <td class="number-cell">{{ item.total_population?.toLocaleString() }}</td>
@@ -185,7 +192,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { dataApi } from '@/api'
 import { ElMessage } from 'element-plus'
 import { Search, Download } from '@element-plus/icons-vue'
@@ -194,19 +201,74 @@ const activeTab = ref('institutions')
 const loading = ref(false)
 
 const queryForm = reactive({
-  region: [],
+  region: '',
   year: '',
   level: '',
   type: '',
   keyword: ''
 })
 
-const regionOptions = ref([
-  { value: '11', label: '北京市' },
-  { value: '12', label: '天津市' },
-  { value: '31', label: '上海市' },
-  { value: '44', label: '广东省' }
-])
+// 中国所有省份
+const allProvinces = [
+  '北京市', '天津市', '上海市', '重庆市',
+  '河北省', '山西省', '辽宁省', '吉林省', '黑龙江省',
+  '江苏省', '浙江省', '安徽省', '福建省', '江西省', '山东省',
+  '河南省', '湖北省', '湖南省', '广东省', '海南省',
+  '四川省', '贵州省', '云南省', '陕西省', '甘肃省', '青海省',
+  '台湾省', '内蒙古自治区', '广西壮族自治区', '西藏自治区',
+  '宁夏回族自治区', '新疆维吾尔自治区'
+]
+
+// 生成所有省份的示例数据
+const generateProvinceData = () => {
+  const institutions = []
+  const stats = []
+  const population = []
+  
+  allProvinces.forEach((province, index) => {
+    // 医疗机构数据
+    institutions.push({
+      name: `${province}人民医院`,
+      region_name: province,
+      level: index % 3 === 0 ? '三级甲等' : index % 3 === 1 ? '二级甲等' : '一级',
+      type: index % 2 === 0 ? '综合医院' : '专科医院',
+      beds: 500 + Math.floor(Math.random() * 2000),
+      doctors: 300 + Math.floor(Math.random() * 1500),
+      address: `${province}市中心区健康路${index + 1}号`
+    })
+    
+    // 资源统计数据
+    const hospitalCount = 100 + Math.floor(Math.random() * 800)
+    const bedCount = hospitalCount * 80 + Math.floor(Math.random() * 50000)
+    const doctorCount = Math.floor(bedCount * 0.6)
+    const populationNum = 10000000 + Math.floor(Math.random() * 90000000)
+    
+    stats.push({
+      region_name: province,
+      year: 2023,
+      hospital_count: hospitalCount,
+      bed_count: bedCount,
+      doctor_count: doctorCount,
+      beds_per_1000: (bedCount / (populationNum / 1000)).toFixed(1),
+      doctors_per_1000: (doctorCount / (populationNum / 1000)).toFixed(1)
+    })
+    
+    // 人口数据
+    const urbanPop = Math.floor(populationNum * (0.4 + Math.random() * 0.4))
+    population.push({
+      region_name: province,
+      year: 2023,
+      total_population: populationNum,
+      urban_population: urbanPop,
+      rural_population: populationNum - urbanPop,
+      gdp: 1000 + Math.floor(Math.random() * 40000)
+    })
+  })
+  
+  return { institutions, stats, population }
+}
+
+const { institutions: allInstitutionData, stats: allStatsData, population: allPopulationData } = generateProvinceData()
 
 const pagination = reactive({
   page: 1,
@@ -214,66 +276,40 @@ const pagination = reactive({
   total: 0
 })
 
-const institutionData = ref([
-  {
-    name: '北京协和医院',
-    region_name: '北京市',
-    level: '三级甲等',
-    type: '综合医院',
-    beds: 2000,
-    doctors: 3500,
-    address: '北京市东城区帅府园1号'
-  },
-  {
-    name: '上海瑞金医院',
-    region_name: '上海市',
-    level: '三级甲等',
-    type: '综合医院',
-    beds: 1800,
-    doctors: 2800,
-    address: '上海市黄浦区瑞金二路197号'
+// 过滤后的数据
+const filteredInstitutionData = computed(() => {
+  let data = [...allInstitutionData]
+  if (queryForm.region) {
+    data = data.filter(item => item.region_name === queryForm.region)
   }
-])
+  if (queryForm.level) {
+    data = data.filter(item => item.level === queryForm.level)
+  }
+  if (queryForm.type) {
+    data = data.filter(item => item.type === queryForm.type)
+  }
+  if (queryForm.keyword) {
+    data = data.filter(item => item.name.includes(queryForm.keyword))
+  }
+  pagination.total = data.length
+  return data
+})
 
-const statsData = ref([
-  {
-    region_name: '北京市',
-    year: 2023,
-    hospital_count: 650,
-    bed_count: 125000,
-    doctor_count: 85000,
-    beds_per_1000: 5.8,
-    doctors_per_1000: 3.9
-  },
-  {
-    region_name: '上海市',
-    year: 2023,
-    hospital_count: 520,
-    bed_count: 98000,
-    doctor_count: 72000,
-    beds_per_1000: 5.6,
-    doctors_per_1000: 3.7
+const filteredStatsData = computed(() => {
+  let data = [...allStatsData]
+  if (queryForm.region) {
+    data = data.filter(item => item.region_name === queryForm.region)
   }
-])
+  return data
+})
 
-const populationData = ref([
-  {
-    region_name: '北京市',
-    year: 2023,
-    total_population: 21840000,
-    urban_population: 19160000,
-    rural_population: 2680000,
-    gdp: 43760
-  },
-  {
-    region_name: '上海市',
-    year: 2023,
-    total_population: 24870000,
-    urban_population: 22180000,
-    rural_population: 2690000,
-    gdp: 47218
+const filteredPopulationData = computed(() => {
+  let data = [...allPopulationData]
+  if (queryForm.region) {
+    data = data.filter(item => item.region_name === queryForm.region)
   }
-])
+  return data
+})
 
 const getLevelClass = (level) => {
   if (level?.includes('三级甲等')) return 'level-3a'
@@ -287,7 +323,7 @@ const handleQuery = () => {
 }
 
 const handleReset = () => {
-  queryForm.region = []
+  queryForm.region = ''
   queryForm.year = ''
   queryForm.level = ''
   queryForm.type = ''
@@ -455,6 +491,8 @@ const viewDetail = (row) => {
 
 :deep(.tech-tabs .el-tabs__item) {
   color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+  padding: 0 24px;
 }
 
 :deep(.tech-tabs .el-tabs__item.is-active) {

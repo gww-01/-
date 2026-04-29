@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
+"preview": "vite preview",
     "lint": "eslint . --ext .vue,.js,.jsx,.ts,.tsx --fix"
   },
   "dependencies": {
@@ -18,7 +18,8 @@
     "vue-echarts": "^6.6.1",
     "leaflet": "^1.9.4",
     "@vueuse/core": "^10.5.0",
-    "axios": "^1.6.2"
+    "axios": "^1.6.2",
+    "@element-plus/icons-vue": "^2.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.5.2",

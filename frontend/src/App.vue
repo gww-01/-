@@ -4,31 +4,20 @@
     <header class="tech-header">
       <div class="header-decoration left"></div>
       <div class="header-title">
-        <h1>医疗公平性与可及性分析平台</h1>
+        <h1>中国医疗公平性与可及性分析平台</h1>
         <div class="header-subtitle">Medical Equity and Accessibility Analysis Platform</div>
       </div>
-      <div class="header-decoration right"></div>
-      
-      <div class="header-controls">
-        <div class="control-item">
-          <span class="label">年份</span>
-          <el-select v-model="selectedYear" size="small" class="tech-select">
-            <el-option label="2023年" value="2023" />
-            <el-option label="2022年" value="2022" />
-            <el-option label="2021年" value="2021" />
-            <el-option label="2020年" value="2020" />
-          </el-select>
-        </div>
-        <div class="control-item">
-          <span class="label">区域</span>
-          <el-select v-model="selectedRegion" size="small" class="tech-select">
-            <el-option label="全国" value="" />
-            <el-option label="东部地区" value="east" />
-            <el-option label="中部地区" value="central" />
-            <el-option label="西部地区" value="west" />
-          </el-select>
-        </div>
-      </div>
+<div class="header-decoration right"></div>
+       
+       <div class="header-controls">
+         <div class="profile-btn" @click="goProfile">
+           <el-icon><User /></el-icon>
+           <span>个人中心</span>
+         </div>
+         <div class="login-btn" @click="goLogin">
+           <span>登录</span>
+         </div>
+       </div>
     </header>
     
     <!-- 导航菜单 -->
@@ -62,25 +51,28 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { 
   DataLine, Search, MapLocation, TrendCharts, 
-  ScaleToOriginal, Location, Calendar, Setting 
+  ScaleToOriginal, Location, User
 } from '@element-plus/icons-vue'
 
-const selectedYear = ref('2023')
-const selectedRegion = ref('')
+
 
 const menuItems = [
   { path: '/dashboard', name: '资源面板', icon: DataLine },
   { path: '/data-query', name: '数据查询', icon: Search },
-  { path: '/map', name: '医疗制图', icon: MapLocation },
   { path: '/spatial', name: '时空分析', icon: TrendCharts },
-  { path: '/prediction', name: '预测演化', icon: Calendar },
   { path: '/equity', name: '公平评估', icon: ScaleToOriginal },
-  { path: '/accessibility', name: '可及性分析', icon: Location },
-  { path: '/optimization', name: '优化布局', icon: Setting }
+  { path: '/accessibility', name: '可及性分析', icon: Location }
 ]
+
+const goProfile = () => {
+  window.location.href = '/profile'
+}
+
+const goLogin = () => {
+  window.location.href = '/login'
+}
 </script>
 
 <style>
@@ -147,7 +139,70 @@ const menuItems = [
   position: absolute;
   right: 30px;
   display: flex;
-  gap: 20px;
+  gap: 15px;
+  align-items: center;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 6px;
+  color: var(--tech-cyan);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.login-btn {
+  padding: 8px 20px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 119, 255, 0.2));
+  border: 1px solid var(--tech-cyan);
+  border-radius: 6px;
+  color: var(--tech-cyan);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 119, 255, 0.4));
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.user-info {
+  cursor: pointer;
+}
+
+.user-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tech-cyan);
+  padding: 8px 15px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 6px;
+}
+
+:deep(.el-dropdown-menu) {
+  background: rgba(13, 31, 53, 0.95);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+:deep(.el-dropdown-menu__item) {
+  color: var(--tech-text-secondary);
+}
+
+:deep(.el-dropdown-menu__item:hover) {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--tech-cyan);
 }
 
 .control-item {
@@ -176,27 +231,29 @@ const menuItems = [
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 20px;
+  gap: 8px;
+  padding: 12px 28px;
   color: var(--tech-text-secondary);
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 6px;
   transition: all 0.3s ease;
   border: 1px solid transparent;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .nav-item:hover {
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(0, 212, 255, 0.15);
   color: var(--tech-cyan);
-  border-color: rgba(0, 212, 255, 0.3);
+  border-color: rgba(0, 212, 255, 0.4);
+  transform: translateY(-1px);
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 119, 255, 0.2));
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(0, 119, 255, 0.25));
   color: var(--tech-cyan);
   border-color: var(--tech-cyan);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
 }
 
 .nav-item .el-icon {
@@ -272,5 +329,45 @@ const menuItems = [
 .el-select-dropdown__item.selected) {
   background: rgba(0, 212, 255, 0.1);
   color: var(--tech-cyan);
+}
+</style>
+<template>
+  <div class="app-container">
+
+    <nav class="nav-bar">
+      <router-link to="/dashboard" class="nav-item">资源面板</router-link>
+      <router-link to="/data-query" class="nav-item">数据查询</router-link>
+      <router-link to="/spacetime-evolution" class="nav-item">时空演化</router-link>
+      <router-link to="/accessibility-analysis" class="nav-item">可及性分析</router-link>
+      <router-link to="/fairness-analysis" class="nav-item">公平性分析</router-link>
+    </nav>
+
+
+    <router-view />
+  </div>
+</template>
+
+<script setup>
+
+</script>
+
+<style scoped>
+
+.nav-bar {
+  height: 60px;
+  line-height: 60px;
+  background: #409eff; 
+  display: flex;
+  padding: 0 20px;
+}
+.nav-item {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 16px;
+}
+.nav-item.router-link-active {
+  font-weight: bold;
+  border-bottom: 2px solid #fff;
 }
 </style>
